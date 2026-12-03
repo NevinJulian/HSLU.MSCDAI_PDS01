@@ -29,7 +29,7 @@ Notes, exercises and a running cheatsheet for the module **Python for Data Scien
 | 09 | 2026-11-12 | online | External Packages | pandas, NumPy, data visualization, Jupyter and marimo notebooks | [SW09](sw09/sw09_external_packages.md) |
 | 10 | 2026-11-19 | online | Short Expressions | Shallow vs. deep copy, lambda functions, list comprehensions, type annotations | [SW10](sw10/sw10_short_expressions.md) |
 | 11 | 2026-11-26 | onsite | Hackathon | Collaborative exercise | [SW11](sw11/sw11_hackathon.md) |
-| 12 | 2026-12-03 | online | Special Iterators, Exceptions | Generators, iterators, try-except | |
+| 12 | 2026-12-03 | online | Special Iterators, Exceptions | Generators, iterators, try-except | [SW12](sw12/sw12_exceptions_generators.md) |
 | 13 | 2026-12-10 | onsite | Exam Preparation | Exercise set, mock exam, no streaming | |
 | 14 | 2026-12-17 | online | Wrap-up | Exercise discussion, final Q&A | |
 
