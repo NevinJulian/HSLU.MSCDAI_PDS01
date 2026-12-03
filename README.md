@@ -27,7 +27,7 @@ Notes, exercises and a running cheatsheet for the module **Python for Data Scien
 | 07 | 2026-10-29 | onsite | OOP II | Class vs. instance attributes, inheritance, multiple inheritance | [SW07](sw07/sw07_oop_ii.md) |
 | 08 | 2026-11-05 | onsite | Modules | Modules, packages, imports, namespaces, remote development | [SW08](sw08/sw08_modules.md) |
 | 09 | 2026-11-12 | online | External Packages | pandas, NumPy, data visualization, Jupyter and marimo notebooks | [SW09](sw09/sw09_external_packages.md) |
-| 10 | 2026-11-19 | online | Short Expressions | Shallow vs. deep copy, lambda functions, list comprehensions, type annotations | |
+| 10 | 2026-11-19 | online | Short Expressions | Shallow vs. deep copy, lambda functions, list comprehensions, type annotations | [SW10](sw10/sw10_short_expressions.md) |
 | 11 | 2026-11-26 | onsite | Hackathon | Collaborative exercise | |
 | 12 | 2026-12-03 | online | Special Iterators, Exceptions | Generators, iterators, try-except | |
 | 13 | 2026-12-10 | onsite | Exam Preparation | Exercise set, mock exam, no streaming | |
