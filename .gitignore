@@ -220,3 +220,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated hackathon dataset (SW11), rebuild with sw11/exercise/data_gen.py
+sw11/exercise/ecommerce_data.csv
