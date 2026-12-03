@@ -14,7 +14,7 @@
 
 All solutions below were run on Python 3.13. Solutions are collapsed, try the task first.
 
-> **Exercise 6 needs `gpt_statement.txt` from ILIAS**, which was not supplied with the sheet. The solutions for tasks 2 to 5 are written and were verified against a stand-in text file, so the code is correct but the printed counts will differ from yours.
+> **Exercise 6 needs `gpt_statement.txt`**, which is in [`exercise/`](exercise/) next to the notebook. All outputs shown for that exercise come from the real file.
 
 ---
 
@@ -422,7 +422,7 @@ Both produce the same 187-entry dictionary, `{0: 32, 1: 33, ..., 186: 218}`.
 <details>
 <summary>Solution</summary>
 
-> Tasks 2 to 5 were verified against a stand-in text file, since `gpt_statement.txt` was not supplied. The code is correct, the numbers you get will differ.
+> `gpt_statement.txt` holds four content lines separated by blank ones: two questions about Python with an answer after each. 527 bytes, 7 lines including a trailing newline.
 
 **Task 1.**
 
@@ -444,6 +444,10 @@ with open("gpt_statement.txt") as file:
     lines = [line.strip() for line in file]
 ```
 
+```
+7 lines, 3 of them empty
+```
+
 `with open(...)` closes the file even if an exception is raised inside the block, which is the same guarantee `finally` gives in [this week's notes](sw12_exceptions_generators.md#12-the-five-clauses).
 
 Iterating a file object yields lines **lazily**, one at a time, rather than loading the whole file. That is a generator-like behaviour and the reason this pattern scales to files larger than RAM.
@@ -456,6 +460,10 @@ Iterating a file object yields lines **lazily**, one at a time, rather than load
 n = lines.count("")
 for _ in range(n):
     lines.remove("")
+```
+
+```
+4 lines left
 ```
 
 Count **first**, then remove that many times. The obvious alternative, looping over the list and removing as you go, is the classic bug: `remove` shifts everything left, so the loop skips the element after each removal. Counting up front sidesteps it.
@@ -477,13 +485,20 @@ Produces an identical list to task 3, in one pass instead of n. `if line` would 
 occurrences = {i: line.count("ar") for i, line in enumerate(lines)}
 ```
 
-`str.count` counts **non-overlapping** occurrences and is **case sensitive**, so a line starting "Arguments" contributes nothing. If that is not what you want:
-
-```python
-occurrences = {i: line.lower().count("ar") for i, line in enumerate(lines)}
+```
+{0: 0, 1: 3, 2: 1, 3: 3}
 ```
 
-Worth stating which one you chose, since the two give different answers on any line with a capitalised word.
+Where they are:
+
+| Line | Hits | Words |
+| --- | --- | --- |
+| 0 | 0 | "Why is python the best programming language?" has none |
+| 1 | 3 | pop**ar**... in "popular", "libr**ar**ies", "v**ar**ious" |
+| 2 | 1 | "comp**ar**able" |
+| 3 | 3 | "**ar**e", "comp**ar**ed", "popul**ar**ity" |
+
+`str.count` counts **non-overlapping** occurrences and is **case sensitive**. Here that happens not to matter, since the file contains no capitalised "Ar", and `line.lower().count("ar")` gives the identical dictionary. On a line beginning "Arguments" it would differ, so say which you chose rather than relying on the input staying friendly.
 
 </details>
 
